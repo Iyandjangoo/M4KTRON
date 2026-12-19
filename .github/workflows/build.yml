@@ -1,4 +1,3 @@
-
 name: Build M4KTRON APK
 
 on:
@@ -28,6 +27,12 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+          packages: 'platform-tools platforms;android-35 build-tools;36.0.0'
+
       - name: Install dependencies
         run: npm ci
 
@@ -39,6 +44,14 @@ jobs:
           chmod +x android/gradlew
           cd android
           ./gradlew assembleDebug assembleRelease
+
+      - name: Check APK
+        run: |
+          echo "=== DEBUG APK ==="
+          ls -lh android/app/build/outputs/apk/debug/
+
+          echo "=== RELEASE APK ==="
+          ls -lh android/app/build/outputs/apk/release/
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
