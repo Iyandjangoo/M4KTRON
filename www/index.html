@@ -16,6 +16,18 @@ main{padding:18px}
 h2{font-size:19px}
 .sub{color:#999;font-size:12px}
 .player{background:#15120c;border:1px solid #8e6a30;border-radius:15px;overflow:hidden}
+.player:fullscreen,.player.fullscreen{
+ position:fixed;inset:0;z-index:99999;background:#000;
+ border:0;border-radius:0;width:100%;height:100%;
+ display:flex;flex-direction:column;
+}
+.player:fullscreen video,.player.fullscreen video{
+ flex:1;min-height:0;width:100%;height:100%;
+ max-height:100vh;aspect-ratio:auto;object-fit:contain;
+}
+.player:fullscreen .controls,.player.fullscreen .controls{
+ flex-shrink:0;background:#080808;padding:8px;
+}
 video{width:100%;display:block;background:#000;aspect-ratio:16/9}
 .controls{padding:15px}
 button{background:#211b10;color:#e8bd65;border:1px solid #98753d;border-radius:9px;padding:12px;margin:3px;font-weight:bold}
@@ -42,7 +54,8 @@ footer{text-align:center;color:#78623d;padding:25px;font-size:11px}
   <div class="controls">
    <div class="actions">
     <button onclick="document.getElementById('files').click()">＋ BUKA VIDEO</button>
-    <button onclick="pip()">PIP</button>
+    <button onclick="toggleFullscreen()">⛶ LAYAR PENUH</button>
+          <button onclick="pip()">PIP</button>
     <button onclick="lock()">KUNCI</button>
    </div>
    <input id="files" type="file" accept="video/*">
@@ -105,6 +118,36 @@ video.addEventListener('timeupdate',()=>{
 video.addEventListener('loadedmetadata',()=>{
  const saved=Number(localStorage.getItem('m4ktron-time'));
  if(saved>0&&saved<video.duration)video.currentTime=saved;
+});
+
+async function toggleFullscreen(){
+ const player=video.closest('.player');
+ try{
+  if(!document.fullscreenElement){
+   if(player.requestFullscreen){
+    await player.requestFullscreen();
+   }else{
+    player.classList.add('fullscreen');
+   }
+   if(screen.orientation && screen.orientation.lock){
+    try{await screen.orientation.lock('landscape')}catch(e){}
+   }
+  }else{
+   await document.exitFullscreen();
+   if(screen.orientation && screen.orientation.unlock){
+    screen.orientation.unlock();
+   }
+  }
+ }catch(e){
+  player.classList.toggle('fullscreen');
+ }
+}
+
+document.addEventListener('fullscreenchange',()=>{
+ const player=video.closest('.player');
+ if(!document.fullscreenElement){
+  player.classList.remove('fullscreen');
+ }
 });
 
 async function pip(){
