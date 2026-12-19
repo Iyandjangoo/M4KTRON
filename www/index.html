@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>M4KTRON</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
+header{padding:22px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302718}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:#e8bd65}
+.logo span{color:white}
+.gold{color:#dcb45e}
+main{padding:18px}
+h2{font-size:19px}
+.sub{color:#999;font-size:12px}
+.player{background:#15120c;border:1px solid #8e6a30;border-radius:15px;overflow:hidden}
+video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+.controls{padding:15px}
+button{background:#211b10;color:#e8bd65;border:1px solid #98753d;border-radius:9px;padding:12px;margin:3px;font-weight:bold}
+button:active{background:#63491f}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+.card{background:#15130f;border:1px solid #382d1a;border-radius:13px;padding:15px;margin:15px 0}
+input[type=range]{width:100%;accent-color:#dcb45e}
+input[type=file]{display:none}
+select{background:#17130d;color:#e8bd65;border:1px solid #80612f;padding:10px;border-radius:8px}
+footer{text-align:center;color:#78623d;padding:25px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">M4K<span>TRON</span></div>
+ <div class="gold">CINEMA LUX</div>
+</header>
+<main>
+ <h2>Selamat datang</h2>
+ <p class="sub">YOUR VIDEO. YOUR EXPERIENCE.</p>
+
+ <div class="player">
+  <video id="video" controls playsinline></video>
+  <div class="controls">
+   <div class="actions">
+    <button onclick="document.getElementById('files').click()">＋ BUKA VIDEO</button>
+    <button onclick="pip()">PIP</button>
+    <button onclick="lock()">KUNCI</button>
+   </div>
+   <input id="files" type="file" accept="video/*">
+   <p class="sub" id="filename">Belum ada video dipilih</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2 class="gold">Pengaturan Video</h2>
+  <p>Kecepatan pemutaran</p>
+  <select id="speed" onchange="video.playbackRate=this.value">
+   <option value="0.5">0.5x</option>
+   <option value="0.75">0.75x</option>
+   <option value="1" selected>1.0x</option>
+   <option value="1.25">1.25x</option>
+   <option value="1.5">1.5x</option>
+   <option value="2">2.0x</option>
+  </select>
+  <p>Volume</p>
+  <input type="range" min="0" max="1" step="0.05" value="1"
+  oninput="video.volume=this.value">
+ </div>
+
+ <div class="card">
+  <h2 class="gold">Subtitle</h2>
+  <button onclick="document.getElementById('subtitle').click()">PILIH SRT</button>
+  <input id="subtitle" type="file" accept=".srt,.vtt">
+  <p class="sub" id="subname">Belum ada subtitle</p>
+ </div>
+
+ <div class="card">
+  <h2 class="gold">Audio Equalizer</h2>
+  <p class="sub">Pengaturan audio lanjutan akan dikembangkan pada modul Android native.</p>
+ </div>
+</main>
+<footer>M4KTRON VIDEO PLAYER · CINEMA LUX</footer>
+
+<script>
+const video=document.getElementById('video');
+const files=document.getElementById('files');
+let currentURL=null;
+
+files.onchange=()=>{
+ const file=files.files[0];
+ if(!file)return;
+ if(currentURL)URL.revokeObjectURL(currentURL);
+ currentURL=URL.createObjectURL(file);
+ video.src=currentURL;
+ video.load();
+ document.getElementById('filename').textContent=file.name;
+ video.play().catch(()=>{});
+};
+
+video.addEventListener('timeupdate',()=>{
+ if(video.src) {
+  localStorage.setItem('m4ktron-time',video.currentTime);
+ }
+});
+
+video.addEventListener('loadedmetadata',()=>{
+ const saved=Number(localStorage.getItem('m4ktron-time'));
+ if(saved>0&&saved<video.duration)video.currentTime=saved;
+});
+
+async function pip(){
+ if(document.pictureInPictureEnabled && video.readyState>=1){
+  try{await video.requestPictureInPicture()}catch(e){}
+ }
+}
+
+function lock(){
+ if(!video.src)return;
+ video.controls=!video.controls;
+}
+
+document.getElementById('subtitle').onchange=e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const text=reader.result;
+  const vtt=text.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g,'$1.$2');
+  const blob=new Blob([vtt],{type:'text/vtt'});
+  const trackURL=URL.createObjectURL(blob);
+  video.querySelectorAll('track').forEach(t=>t.remove());
+  const track=document.createElement('track');
+  track.kind='subtitles';
+  track.label=file.name;
+  track.srclang='id';
+  track.src=trackURL;
+  track.default=true;
+  video.appendChild(track);
+  document.getElementById('subname').textContent=file.name;
+ };
+ reader.readAsText(file);
+};
+</script>
+</body>
+</html>
