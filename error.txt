@@ -1,0 +1,98 @@
+Build Android APK	Build APK	﻿2026-12-19T15:03:26.1772554Z ##[group]Run chmod +x android/gradlew
+Build Android APK	Build APK	2026-12-19T15:03:26.1772900Z ^[[36;1mchmod +x android/gradlew^[[0m
+Build Android APK	Build APK	2026-12-19T15:03:26.1773161Z ^[[36;1mcd android^[[0m
+Build Android APK	Build APK	2026-12-19T15:03:26.1773430Z ^[[36;1m./gradlew assembleDebug^[[0m
+Build Android APK	Build APK	2026-12-19T15:03:26.1795761Z shell: /usr/bin/bash -e {0}
+Build Android APK	Build APK	2026-12-19T15:03:26.1796034Z env:
+Build Android APK	Build APK	2026-12-19T15:03:26.1796415Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+Build Android APK	Build APK	2026-12-19T15:03:26.1796847Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+Build Android APK	Build APK	2026-12-19T15:03:26.1797200Z ##[endgroup]
+Build Android APK	Build APK	2026-12-19T15:03:26.3769134Z Fetching distribution.
+Build Android APK	Build APK	2026-12-19T15:03:26.3771851Z Downloading https://services.gradle.org/distributions/gradle-9.8.2-all.zip
+Build Android APK	Build APK	2026-12-19T15:03:27.7619020Z .........................10%.........................20%.........................30%.........................40%..........................50%.........................60%.........................70%.........................80%..........................90%.........................100%
+Build Android APK	Build APK	2026-12-19T15:03:30.7839956Z 
+Build Android APK	Build APK	2026-12-19T15:03:30.7841632Z Welcome to Gradle 9.8.2!
+Build Android APK	Build APK	2026-12-19T15:03:30.7842227Z 
+Build Android APK	Build APK	2026-12-19T15:03:30.7842913Z Here are the highlights of this release:
+Build Android APK	Build APK	2026-12-19T15:03:30.7843589Z  - Java 27 support
+Build Android APK	Build APK	2026-12-19T15:03:30.7851685Z  - Maven mirror settings reuse
+Build Android APK	Build APK	2026-12-19T15:03:30.7852843Z  - Linked problem locations in build output
+Build Android APK	Build APK	2026-12-19T15:03:30.7853386Z 
+Build Android APK	Build APK	2026-12-19T15:03:30.7856767Z For more details see https://docs.gradle.org/9.8.2/release-notes.html
+Build Android APK	Build APK	2026-12-19T15:03:30.7857308Z 
+Build Android APK	Build APK	2026-12-19T15:03:30.8832599Z Starting a Gradle Daemon (subsequent builds will be faster)
+Build Android APK	Build APK	2026-12-19T15:03:56.1889946Z > Task :app:preBuild UP-TO-DATE
+Build Android APK	Build APK	2026-12-19T15:03:56.1891936Z > Task :app:preDebugBuild UP-TO-DATE
+Build Android APK	Build APK	2026-12-19T15:03:56.1913912Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+Build Android APK	Build APK	2026-12-19T15:03:56.2853526Z > Task :app:generateDebugResources
+Build Android APK	Build APK	2026-12-19T15:03:56.3834268Z > Task :app:packageDebugResources
+Build Android APK	Build APK	2026-12-19T15:03:56.3842548Z > Task :capacitor-android:preBuild UP-TO-DATE
+Build Android APK	Build APK	2026-12-19T15:03:56.3843392Z > Task :capacitor-android:preDebugBuild UP-TO-DATE
+Build Android APK	Build APK	2026-12-19T15:03:56.3843998Z > Task :capacitor-android:processDebugNavigationResources
+Build Android APK	Build APK	2026-12-19T15:04:04.1832089Z > Task :app:processDebugNavigationResources
+Build Android APK	Build APK	2026-12-19T15:04:05.8863422Z > Task :capacitor-android:generateDebugResources
+Build Android APK	Build APK	2026-12-19T15:04:05.8882697Z > Task :capacitor-android:packageDebugResources
+Build Android APK	Build APK	2026-12-19T15:04:05.8883471Z > Task :app:javaPreCompileDebug
+Build Android APK	Build APK	2026-12-19T15:04:05.8884205Z > Task :app:generateDebugAssets UP-TO-DATE
+Build Android APK	Build APK	2026-12-19T15:04:05.8884868Z > Task :capacitor-android:generateDebugAssets UP-TO-DATE
+Build Android APK	Build APK	2026-12-19T15:04:05.8885468Z > Task :capacitor-android:javaPreCompileDebug
+Build Android APK	Build APK	2026-12-19T15:04:05.8886313Z > Task :capacitor-android:parseDebugLocalResources
+Build Android APK	Build APK	2026-12-19T15:04:05.8886853Z > Task :app:parseDebugLocalResources
+Build Android APK	Build APK	2026-12-19T15:04:05.8887432Z > Task :capacitor-android:mergeDebugAssets
+Build Android APK	Build APK	2026-12-19T15:04:05.9832221Z > Task :capacitor-android:generateDebugRFile
+Build Android APK	Build APK	2026-12-19T15:04:05.9840424Z > Task :app:generateDebugRFile
+Build Android APK	Build APK	2026-12-19T15:04:05.9841539Z > Task :app:mergeDebugAssets
+Build Android APK	Build APK	2026-12-19T15:04:05.9863441Z > Task :capacitor-android:compileDebugKotlin NO-SOURCE
+Build Android APK	Build APK	2026-12-19T15:04:10.1860766Z Note: Some input files use unchecked or unsafe operations.
+Build Android APK	Build APK	2026-12-19T15:04:10.1861354Z 
+Build Android APK	Build APK	2026-12-19T15:04:10.1862014Z Note: Recompile with -Xlint:unchecked for details.
+Build Android APK	Build APK	2026-12-19T15:04:10.1864811Z > Task :capacitor-android:compileDebugJavaWithJavac
+Build Android APK	Build APK	2026-12-19T15:04:11.7865243Z 
+Build Android APK	Build APK	2026-12-19T15:04:11.7891171Z > Task :capacitor-android:bundleLibCompileToJarDebug
+Build Android APK	Build APK	2026-12-19T15:04:11.7892158Z > Task :app:compressDebugAssets
+Build Android APK	Build APK	2026-12-19T15:04:13.6845694Z > Task :app:generateDebugGlobalSynthetics
+Build Android APK	Build APK	2026-12-19T15:04:13.6852052Z > Task :app:compileDebugKotlin NO-SOURCE
+Build Android APK	Build APK	2026-12-19T15:04:15.9834024Z > Task :app:compileDebugJavaWithJavac
+Build Android APK	Build APK	2026-12-19T15:04:15.9842609Z > Task :app:processDebugJavaRes NO-SOURCE
+Build Android APK	Build APK	2026-12-19T15:04:16.0833509Z > Task :capacitor-android:processDebugJavaRes
+Build Android APK	Build APK	2026-12-19T15:04:16.6833722Z > Task :app:desugarDebugFileDependencies
+Build Android APK	Build APK	2026-12-19T15:04:16.6871319Z > Task :app:checkDebugDuplicateClasses
+Build Android APK	Build APK	2026-12-19T15:04:16.7862631Z > Task :capacitor-android:bundleLibRuntimeToDirDebug
+Build Android APK	Build APK	2026-12-19T15:04:16.7863623Z > Task :app:mergeDebugJavaResource
+Build Android APK	Build APK	2026-12-19T15:04:33.3848121Z > Task :capacitor-android:writeDebugAarMetadata
+Build Android APK	Build APK	2026-12-19T15:04:33.3868995Z > Task :app:mapDebugSourceSetPaths
+Build Android APK	Build APK	2026-12-19T15:04:33.4832333Z > Task :app:checkDebugAarMetadata
+Build Android APK	Build APK	2026-12-19T15:04:33.9858541Z > Task :app:compileDebugNavigationResources
+Build Android APK	Build APK	2026-12-19T15:04:34.8833010Z > Task :app:createDebugCompatibleScreenManifests
+Build Android APK	Build APK	2026-12-19T15:04:34.8872198Z > Task :app:extractDeepLinksDebug
+Build Android APK	Build APK	2026-12-19T15:04:34.9845822Z > Task :capacitor-android:extractDeepLinksDebug
+Build Android APK	Build APK	2026-12-19T15:04:35.4839164Z > Task :app:mergeLibDexDebug
+Build Android APK	Build APK	2026-12-19T15:04:35.4881800Z > Task :capacitor-android:processDebugManifest
+Build Android APK	Build APK	2026-12-19T15:04:35.4896542Z > Task :capacitor-android:mapDebugSourceSetPaths
+Build Android APK	Build APK	2026-12-19T15:04:35.5832330Z > Task :app:mergeDebugResources
+Build Android APK	Build APK	2026-12-19T15:04:35.6833466Z > Task :app:processDebugMainManifest FAILED
+Build Android APK	Build APK	2026-12-19T15:04:35.8832467Z > Task :app:mergeExtDexDebug
+Build Android APK	Build APK	2026-12-19T15:04:35.9851875Z 
+Build Android APK	Build APK	2026-12-19T15:04:35.9852015Z 
+Build Android APK	Build APK	2026-12-19T15:04:35.9853585Z FAILURE: Build failed with an exception.
+Build Android APK	Build APK	2026-12-19T15:04:35.9860989Z 
+Build Android APK	Build APK	2026-12-19T15:04:35.9862642Z [Incubating] Problems report is available at: file:///home/runner/work/M4KTRON/M4KTRON/android/build/reports/problems/problems-report.html
+Build Android APK	Build APK	2026-12-19T15:04:35.9863748Z * What went wrong:
+Build Android APK	Build APK	2026-12-19T15:04:35.9865567Z Execution failed for task ':app:processDebugMainManifest' (registered by plugin 'com.android.internal.application').
+Build Android APK	Build APK	2026-12-19T15:04:35.9866292Z 
+Build Android APK	Build APK	2026-12-19T15:04:35.9871405Z > com.android.manifmerger.ManifestMerger2$MergeFailureException: Error parsing /home/runner/work/M4KTRON/M4KTRON/android/app/src/main/AndroidManifest.xml
+Build Android APK	Build APK	2026-12-19T15:04:35.9872641Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+Build Android APK	Build APK	2026-12-19T15:04:35.9881313Z 
+Build Android APK	Build APK	2026-12-19T15:04:35.9881369Z 
+Build Android APK	Build APK	2026-12-19T15:04:35.9892823Z * Try:
+Build Android APK	Build APK	2026-12-19T15:04:35.9893982Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+Build Android APK	Build APK	2026-12-19T15:04:35.9896414Z > Run with --stacktrace option to get the stack trace.
+Build Android APK	Build APK	2026-12-19T15:04:35.9896783Z 
+Build Android APK	Build APK	2026-12-19T15:04:35.9898519Z > Run with --info or --debug option to get more log output.
+Build Android APK	Build APK	2026-12-19T15:04:35.9899794Z For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+Build Android APK	Build APK	2026-12-19T15:04:35.9901404Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+Build Android APK	Build APK	2026-12-19T15:04:35.9902323Z 37 actionable tasks: 37 executed
+Build Android APK	Build APK	2026-12-19T15:04:35.9903324Z > Get more help at https://help.gradle.org.
+Build Android APK	Build APK	2026-12-19T15:04:35.9904568Z 
+Build Android APK	Build APK	2026-12-19T15:04:35.9905128Z BUILD FAILED in 1m 9s
+Build Android APK	Build APK	2026-12-19T15:04:36.4024457Z ##[error]Process completed with exit code 1.
